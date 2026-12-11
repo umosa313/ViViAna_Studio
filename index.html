@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>泰國好物代購・報價</title>
+<meta name="description" content="泰國商品台幣報價，可直接到蝦皮或 iOPEN Mall 下單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ========= 只需要改這裡 =========
+   貼上你的 Google 試算表 ID（網址 /d/ 和 /edit 中間那一串）。
+   試算表要設成「知道連結的任何人都能檢視」。
+   留空的話，頁面會顯示範例商品。 */
+window.SHEET_ID = "1Sd2sA-qIEbNvleRhbWTaBI2FJHp6Mc0AfsWb9dVNlhs";
+/* ================================ */
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#10150f);--card:light-dark(#fff,#1a2219);--ink:light-dark(#1d1a14,#f3efe4);--mute:light-dark(#6b6457,#a9a493);--line:light-dark(#eadfca,#2c3729);--gold:#f59e0b;--deep:#0f5132;--pink:#e11d74;--shop:#ee4d2d;--iopen:light-dark(#0a6e5c,#1f9e84);--ph:linear-gradient(135deg,light-dark(#fde7b4,#3b2f12),light-dark(#f8c8dc,#3a1528))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.num{font-family:Kanit,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.top{background:var(--deep);color:#fff8e7;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.top .wrap{padding-top:22px;padding-bottom:26px;position:relative}
+.top h1{font:700 clamp(30px,6vw,48px)/1.05 Kanit,"Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;color:#cfe5d6;font-size:15px}
+.rate{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#0b3d26;border:1px solid #2d7a54;border-radius:999px;padding:6px 14px;font-size:14px}
+.rate b{color:var(--gold)}
+.roof{position:absolute;right:-10px;top:0;width:min(46vw,380px);height:100%;pointer-events:none}
+@media(max-width:600px){.roof{opacity:.35}}
+
+.bar{padding:18px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chips button{flex:none;background:var(--card);border:1.5px solid var(--line);font-weight:500;min-height:40px;border-radius:999px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.p{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:var(--ph);display:grid;place-items:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph span{font:700 44px Kanit,sans-serif;color:var(--pink);opacity:.75}
+.cat{position:absolute;left:10px;top:10px;background:var(--deep);color:#fff8e7;font-size:13px;padding:2px 10px;border-radius:999px;font-style:normal}
+.pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pb h3{margin:0;font-size:17px;line-height:1.35}
+.th{color:var(--mute);font-size:13px;margin-top:-4px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font:700 30px Kanit,sans-serif;color:var(--pink)}
+.price small{color:var(--mute);font-size:13px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.acts a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;text-align:center;padding:0 8px}
+.shp{background:var(--shop)}.iop{background:var(--iopen)}
+.acts a.off{background:var(--line);color:var(--mute);pointer-events:none}
+.add{background:var(--gold);color:#1d1a14;width:100%}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{min-width:44px;padding:0;background:var(--line);color:var(--ink)}
+.qty .num{flex:1;text-align:center;font-size:18px}
+.empty{padding:48px 16px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px;grid-column:1/-1}
+.hint{font-size:13px;color:var(--mute)}
+.foot{margin:18px 0 0}
+
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);z-index:5;box-shadow:0 -6px 24px #0003}
+.dock .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.dock .t{flex:1}.dock .t b{font:700 24px Kanit,sans-serif;color:var(--gold)}
+.dock button{background:var(--gold);color:#1d1a14}
+.sheet{position:fixed;inset:0;background:#0008;z-index:9;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.rcpt{background:var(--card);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) calc(20px + env(safe-area-inset-bottom))}
+.rcpt h2{margin:0 0 4px;font:700 26px Kanit,"Noto Sans TC",sans-serif}
+.rcpt table{width:100%;border-collapse:collapse;margin:12px 0}
+.rcpt td{padding:10px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.rcpt td.r{text-align:right}
+.rcpt .tot td{border:0;font-size:20px;font-weight:700}
+.rcpt .tot .num{color:var(--pink);font-size:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.ghost{background:var(--line);color:var(--ink)}
+.dark{background:var(--deep);color:#fff8e7}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="roof" viewBox="0 0 380 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs>
+    <path d="M120 200 L190 60 L260 200Z" fill="url(#g1)"/><path d="M150 200 L190 110 L230 200Z" fill="#e11d74"/>
+    <path d="M190 60 L190 18" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M240 200 L310 80 L380 200Z" fill="url(#g1)" opacity=".85"/><path d="M270 200 L310 128 L350 200Z" fill="#e11d74" opacity=".85"/>
+    <path d="M310 80 L310 44" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap">
+    <h1 id="shopName">泰國好物代購</h1>
+    <p id="shopNote">泰國直送・價格已換算台幣</p>
+    <div class="rate num">1 泰銖 ≈ <b id="rateShow">—</b> 台幣</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar"><input id="q" type="search" placeholder="搜尋商品，例如：海苔、泰奶" aria-label="搜尋商品"></div>
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="grid"><div class="empty">商品載入中…</div></div>
+  <p class="hint foot" id="foot"></p>
+</main>
+
+<div class="dock" id="dock" hidden><div class="wrap"><div class="t">報價單 <span id="dCount" class="num">0</span> 件・<b id="dSum" class="num">NT$0</b></div><button id="openQ">查看報價</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="rcpt">
+    <h2 id="qTitle">報價單</h2>
+    <div class="hint" id="qDate"></div>
+    <table id="qTable"></table>
+    <p class="hint">每件商品可直接點蝦皮或 iOPEN Mall 連結下單；或複製報價單傳給賣家。</p>
+    <div id="qLinks"></div>
+    <div class="row" style="margin-top:12px"><button class="dark" id="copyQ">複製報價單</button><button class="ghost" id="clearQ">清空</button><button class="ghost" id="closeQ">關閉</button></div>
+    <p class="hint" id="copyMsg" role="status"></p>
+    <p class="hint" id="lineBox"></p>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+let products=[],cfg={name:'泰國好物代購',note:'泰國直送・價格已換算台幣',rate:0.95,markup:15,fee:20,round:5,line:''},cat='全部',demo=false;
+let cart={};try{cart=JSON.parse(localStorage.getItem('thq-cart')||'{}')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('thq-cart',JSON.stringify(cart))}catch(e){}};
+
+const DEMO=[["小老闆海苔 經典原味","Tao Kae Noi Crispy Seaweed","零食",59],["手標泰式紅茶茶葉 400g","ChaTraMue Thai Tea Mix","飲品",130],["MAMA 酸辣蝦湯泡麵 10入","MAMA Tom Yum Shrimp","零食",75],["NaRaYa 曼谷包 化妝包","NaRaYa Cosmetic Bag","生活",290],["泰國芒果乾 500g","Dried Mango","零食",180],["Beauty Buffet 牛奶洗面乳","Beauty Buffet Milk Plus Foam","美妝",149]].map((r,i)=>({id:'d'+i,name:r[0],th:r[1],cat:r[2],thb:r[3],twd:0,shopee:'',iopen:'',img:''}));
+
+/* CSV 解析（支援引號與換行） */
+function csv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+const n=v=>{const x=parseFloat(String(v??'').replace(/[,\s฿$NT]/g,''));return isFinite(x)?x:0};
+const url=tab=>`https://docs.google.com/spreadsheets/d/${encodeURIComponent(window.SHEET_ID.trim())}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}&t=${Date.now()}`;
+
+async function load(){
+  if(!String(window.SHEET_ID||'').trim()){demo=true;products=DEMO;render();return}
+  try{
+    const [pr,st]=await Promise.all([fetch(url('商品')).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch(url('設定')).then(r=>r.ok?r.text():'').catch(()=>'')]);
+    for(const r of csv(st).slice(1)){const k=(r[0]||'').trim(),v=(r[1]||'').trim();
+      if(k=='店名'&&v)cfg.name=v;else if(k=='副標')cfg.note=v;else if(k=='匯率')cfg.rate=n(v);else if(k=='加價比例')cfg.markup=n(v);else if(k=='每件費用')cfg.fee=n(v);else if(k=='進位')cfg.round=n(v)||1;else if(k=='LINE')cfg.line=v}
+    const rows=csv(pr),h=(rows[0]||[]).map(x=>x.trim()),ix=k=>h.indexOf(k),g=(r,k)=>ix(k)<0?'':(r[ix(k)]||'').trim();
+    products=rows.slice(1).filter(r=>g(r,'名稱')&&!/^n/i.test(g(r,'上架'))).map((r,i)=>({id:'r'+i+'-'+g(r,'名稱'),name:g(r,'名稱'),th:g(r,'泰文名稱'),cat:g(r,'分類'),thb:n(g(r,'泰銖')),twd:n(g(r,'自訂台幣價')),shopee:g(r,'蝦皮連結'),iopen:g(r,'iOPEN連結'),img:g(r,'圖片網址')}));
+    demo=false;render();
+  }catch(e){$('grid').innerHTML='<div class="empty">商品載入失敗。請確認試算表已設為「知道連結的任何人都能檢視」，並有「商品」分頁。</div>'}
+}
+
+const twd=p=>{if(p.twd>0)return Math.round(p.twd);const r=+cfg.round||1;return Math.ceil(((+p.thb||0)*(+cfg.rate||0)*(1+(+cfg.markup||0)/100)+(+cfg.fee||0))/r)*r};
+const money=v=>'NT$'+Number(v).toLocaleString('zh-TW');
+
+function render(){
+  document.title=cfg.name+'・報價';$('shopName').textContent=cfg.name;$('shopNote').textContent=cfg.note;$('rateShow').textContent=(+cfg.rate||0).toFixed(3);
+  const cats=['全部',...new Set(products.map(p=>p.cat).filter(Boolean))];if(!cats.includes(cat))cat='全部';
+  $('cats').innerHTML=cats.length>2?cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';
+  const q=$('q').value.trim().toLowerCase();
+  const list=products.filter(p=>(cat==='全部'||p.cat===cat)&&(!q||(p.name+' '+p.th+' '+p.cat).toLowerCase().includes(q)));
+  $('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty">${products.length?'找不到符合的商品':'目前沒有上架商品'}</div>`;
+  $('foot').textContent=demo?'目前為範例商品（尚未連結 Google 試算表）。':'價格依當日匯率換算，實際以結帳頁面為準。';
+  dock();
+}
+function card(p){
+  const s=safe(p.shopee),i=safe(p.iopen),im=safe(p.img),k=cart[p.id]||0;
+  return `<article class="p"><div class="ph">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span>${esc(p.name.slice(0,1))}</span>`}${p.cat?`<em class="cat">${esc(p.cat)}</em>`:''}</div>
+  <div class="pb"><h3>${esc(p.name)}</h3>${p.th?`<div class="th">${esc(p.th)}</div>`:''}
+  <div class="price"><b class="num">${money(twd(p))}</b><small class="num">泰國 ฿${Number(p.thb).toLocaleString()}</small></div>
+  ${k?`<div class="qty"><button data-m="${esc(p.id)}" aria-label="減少">−</button><span class="num">${k}</span><button data-a="${esc(p.id)}" aria-label="增加">＋</button></div>`:`<button class="add" data-a="${esc(p.id)}">加入報價單</button>`}
+  <div class="acts"><a class="shp ${s?'':'off'}" href="${esc(s||'#')}" target="_blank" rel="noopener">${s?'蝦皮購買':'蝦皮未上架'}</a><a class="iop ${i?'':'off'}" href="${esc(i||'#')}" target="_blank" rel="noopener">${i?'iOPEN Mall 結帳':'iOPEN 未上架'}</a></div></div></article>`;
+}
+const items=()=>Object.entries(cart).map(([id,k])=>({p:products.find(x=>x.id===id),k})).filter(x=>x.p&&x.k>0);
+function dock(){const it=items(),c=it.reduce((a,x)=>a+x.k,0),s=it.reduce((a,x)=>a+x.k*twd(x.p),0);$('dock').hidden=!c;$('dCount').textContent=c;$('dSum').textContent=money(s)}
+function quote(){
+  const it=items(),s=it.reduce((a,x)=>a+x.k*twd(x.p),0),d=new Date();
+  $('qDate').textContent=`${cfg.name}・${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}・匯率 ${cfg.rate}`;
+  $('qTable').innerHTML=it.map(x=>`<tr><td>${esc(x.p.name)}<br><span class="hint num">${money(twd(x.p))} × ${x.k}</span></td><td class="r num">${money(twd(x.p)*x.k)}</td></tr>`).join('')+`<tr class="tot"><td>合計</td><td class="r num">${money(s)}</td></tr>`;
+  $('qLinks').innerHTML=it.map(x=>{const a=safe(x.p.shopee),b=safe(x.p.iopen);return(a||b)?`<div class="acts" style="margin:6px 0"><a class="shp ${a?'':'off'}" href="${esc(a||'#')}" target="_blank" rel="noopener">蝦皮・${esc(x.p.name.slice(0,8))}</a><a class="iop ${b?'':'off'}" href="${esc(b||'#')}" target="_blank" rel="noopener">iOPEN・${esc(x.p.name.slice(0,8))}</a></div>`:''}).join('');
+  const L=cfg.line;$('lineBox').innerHTML=L?(safe(L)?`聯絡賣家：<a href="${esc(safe(L))}" target="_blank" rel="noopener">LINE</a>`:`賣家 LINE ID：${esc(L)}`):'';
+  return `【${cfg.name} 報價單】\n`+it.map(x=>`・${x.p.name} ${money(twd(x.p))} × ${x.k} = ${money(twd(x.p)*x.k)}`+(safe(x.p.shopee)?`\n  蝦皮：${safe(x.p.shopee)}`:'')+(safe(x.p.iopen)?`\n  iOPEN Mall：${safe(x.p.iopen)}`:'')).join('\n')+`\n合計：${money(s)}`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c){cat=t.dataset.c;render()}
+  else if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;saveCart();render()}
+  else if(t.dataset.m){const id=t.dataset.m;cart[id]=Math.max(0,(cart[id]||0)-1);if(!cart[id])delete cart[id];saveCart();render()}});
+$('q').addEventListener('input',render);
+$('openQ').onclick=()=>{quote();$('copyMsg').textContent='';$('sheet').classList.add('on')};
+$('closeQ').onclick=()=>$('sheet').classList.remove('on');
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
+$('clearQ').onclick=()=>{cart={};saveCart();$('sheet').classList.remove('on');render()};
+$('copyQ').onclick=async()=>{try{await navigator.clipboard.writeText(quote());$('copyMsg').textContent='已複製，可以貼到 LINE 傳給賣家。'}catch(e){$('copyMsg').textContent='無法自動複製，請長按上方內容手動複製。'}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo)load()});
+load();
+}
+</script>
+</body>
+</html>
